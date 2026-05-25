@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+
+<div class="form-container">
+
+<h1>Dodaj proizvod</h1>
+
+<form action="/admin/add-product" method="POST">
+
+    <input type="text"
+           name="name"
+           placeholder="Naziv proizvoda"
+           required>
+
+    <input type="number"
+           name="price"
+           placeholder="Cena"
+           required>
+
+    <textarea name="description"
+              placeholder="Opis proizvoda"
+              required></textarea>
+
+    <input type="text"
+           name="image"
+           placeholder="URL slike"
+           required>
+
+    <button type="submit">
+        Dodaj proizvod
+    </button>
+
+</form>
+
+</div>
+
+<%- include('../partials/footer') %>

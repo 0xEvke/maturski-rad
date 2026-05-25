@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<h1>Plaćanje</h1>
+<form action="/checkout" method="POST" class="form-container" style="max-width:400px;margin:30px auto;">
+	<input type="text" name="name" placeholder="Ime i prezime" required>
+	<input type="text" name="address" placeholder="Adresa" required>
+	<input type="text" name="card" placeholder="Broj kartice (16 cifara)" maxlength="16" required>
+	<input type="text" name="cvv" placeholder="CVV (3 cifre)" maxlength="3" required>
+	<button type="submit">Potvrdi porudžbinu</button>
+</form>
+<a href="/cart" class="add-btn">Nazad na korpu</a>
+
+<% if (typeof error !== 'undefined' && error) { %>
+	<div id="checkout-popup" style="position:fixed;bottom:20px;left:20px;background:#f44336;color:#fff;padding:15px 25px;border-radius:8px;z-index:2000;box-shadow:0 2px 10px rgba(0,0,0,0.15);font-size:1.1em;">
+		<%= error %>
+	</div>
+<% } %>
+<% if (typeof success !== 'undefined' && success) { %>
+	<div id="checkout-popup" style="position:fixed;bottom:20px;left:20px;background:#4caf50;color:#fff;padding:15px 25px;border-radius:8px;z-index:2000;box-shadow:0 2px 10px rgba(0,0,0,0.15);font-size:1.1em;">
+		<%= success %>
+	</div>
+<% } %>
+
+<%- include('partials/footer') %>

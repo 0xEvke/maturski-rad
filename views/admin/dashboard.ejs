@@ -1,0 +1,39 @@
+<%- include('../partials/header') %>
+
+<div class="container">
+
+    <h1>Admin Dashboard</h1>
+
+    <a class="add-btn" href="/admin/add-product">
+        Dodaj proizvod
+    </a>
+
+    <div class="products">
+
+        <% products.forEach(product => { %>
+
+            <div class="card">
+
+                <img src="<%= product.image %>" alt="">
+
+                <h2><%= product.name %></h2>
+
+                <p><%= product.price %> RSD</p>
+
+                <p><%= product.description %></p>
+
+                <div class="buttons">
+
+                <button><a href="/admin/delete-product/<%= product._id %>">Obriši</a></button>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</div>
+
+<%- include('../partials/footer') %>

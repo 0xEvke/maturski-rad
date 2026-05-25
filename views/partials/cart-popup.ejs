@@ -1,0 +1,57 @@
+<% /* Pop-up korpa sa donje desne strane */ %>
+<style>
+#cart-popup {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    border: 2px solid #222;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    padding: 20px;
+    min-width: 220px;
+    max-width: 300px;
+    z-index: 1000;
+    display: none;
+}
+
+#cart-popup.visible {
+    display: block;
+}
+
+#cart-popup h3 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+#cart-popup ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+#cart-popup li {
+    font-size: 0.95em;
+    margin-bottom: 5px;
+}
+#cart-popup a {
+    color: #222;
+    text-decoration: underline;
+    font-size: 0.95em;
+}
+</style>
+
+<div id="cart-popup" class="<%= cartProducts.length > 0 ? 'visible' : '' %>">
+    <h3>Korpa</h3>
+    <% if (cartProducts && cartProducts.length > 0) { %>
+        <ul>
+            <% cartProducts.forEach(p => { %>
+                <li><%= p.name %> (<%= p.price %> RSD)</li>
+            <% }) %>
+        </ul>
+        <a href="/cart">Vidi korpu</a>
+        <form action="/checkout" method="get" style="margin-top:10px;">
+            <button type="submit" style="width:100%;background:#222;color:#fff;padding:8px 0;border:none;border-radius:5px;cursor:pointer;">Poruči</button>
+        </form>
+    <% } else { %>
+        <p>Korpa je prazna.</p>
+    <% } %>
+</div>

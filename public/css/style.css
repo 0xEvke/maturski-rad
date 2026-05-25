@@ -1,0 +1,173 @@
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(120deg, #f5f5f5 60%, #e0e7ff 100%);
+    min-height: 100vh;
+}
+
+
+nav {
+    background: linear-gradient(90deg, #222 60%, #4f8cff 100%);
+    padding: 20px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+
+nav a {
+    color: #fff;
+    margin-right: 25px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1.1em;
+    transition: color 0.2s;
+}
+nav a:hover {
+    color: #ffd700;
+}
+
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+    padding: 30px 10vw 30px 10vw;
+}
+
+
+.card {
+    background: #fff;
+    padding: 22px 18px 18px 18px;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(79,140,255,0.10), 0 1.5px 6px rgba(0,0,0,0.07);
+    transition: transform 0.18s, box-shadow 0.18s;
+    position: relative;
+    overflow: hidden;
+    animation: cardFadeIn 0.7s cubic-bezier(.4,1.4,.6,1) both;
+}
+.card:hover {
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 8px 32px rgba(79,140,255,0.18), 0 2px 8px rgba(0,0,0,0.10);
+}
+@keyframes cardFadeIn {
+    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+    100% { opacity: 1; transform: none; }
+}
+
+.container {
+    padding: 30px 10vw;
+}
+
+
+.form-container {
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px 28px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(79,140,255,0.10);
+    animation: cardFadeIn 0.7s cubic-bezier(.4,1.4,.6,1) both;
+}
+
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
+input,
+textarea {
+    padding: 12px;
+    border: 1.5px solid #b3c6ff;
+    border-radius: 7px;
+    font-size: 1em;
+    transition: border 0.2s;
+}
+input:focus, textarea:focus {
+    border: 1.5px solid #4f8cff;
+    outline: none;
+}
+
+
+button {
+    padding: 12px;
+    background: linear-gradient(90deg, #4f8cff 60%, #222 100%);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 1.08em;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 1.5px 6px rgba(79,140,255,0.10);
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 5px;
+}
+button:hover {
+    background: linear-gradient(90deg, #222 60%, #4f8cff 100%);
+    transform: scale(1.04);
+}
+
+
+.add-btn,
+.delete-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: linear-gradient(90deg, #4f8cff 60%, #222 100%);
+    color: #fff;
+    text-decoration: none;
+    margin-top: 10px;
+    border-radius: 7px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    box-shadow: 0 1.5px 6px rgba(79,140,255,0.10);
+}
+.add-btn:hover,
+.delete-btn:hover {
+    background: linear-gradient(90deg, #222 60%, #4f8cff 100%);
+    transform: scale(1.04);
+}
+
+#cart-popup {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: white;
+    border: 2px solid #222;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    padding: 20px;
+    min-width: 220px;
+    z-index: 1000;
+}
+#cart-popup h3 {
+    margin-top: 0;
+    font-size: 1.1em;
+}
+#cart-popup ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+#cart-popup li {
+    font-size: 0.95em;
+    margin-bottom: 5px;
+}
+#cart-popup a {
+    color: #222;
+    text-decoration: underline;
+    font-size: 0.95em;
+}
+
+
+
+/* Popup korpa animacija */
+#cart-popup, #checkout-popup {
+    animation: popupFadeIn 0.7s cubic-bezier(.4,1.4,.6,1) both;
+}
+@keyframes popupFadeIn {
+    0% { opacity: 0; transform: translateY(40px) scale(0.95); }
+    100% { opacity: 1; transform: none; }
+}
